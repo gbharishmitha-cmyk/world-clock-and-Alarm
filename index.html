@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>World Clock and Alarm</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>World Clock and Alarm</h1>
+    <nav>
+      <button data-tab="clock" class="active">Clock</button>
+      <button data-tab="world">World</button>
+      <button data-tab="alarm">Alarm</button>
+    </nav>
+    <div>
+      <button id="formatBtn">12 / 24 hour</button>
+      <button id="themeBtn">Theme</button>
+      <button id="fullBtn">Full screen</button>
+      <a class="doc-button" href="documentation.pdf" target="_blank">Documentation</a>
+    </div>
+  </header>
+  <main>
+    <section id="clock" class="tab active">
+      <label>Choose city: <select id="mainCity"></select></label><br>
+      <svg id="analog" viewBox="0 0 200 200" role="img" aria-label="Analog clock">
+        <circle cx="100" cy="100" r="95" class="face"/>
+        <g id="ticks"></g>
+        <line id="hourHand" x1="100" y1="100" x2="100" y2="55"/>
+        <line id="minuteHand" x1="100" y1="100" x2="100" y2="30"/>
+        <line id="secondHand" x1="100" y1="115" x2="100" y2="20"/>
+        <circle cx="100" cy="100" r="4"/>
+      </svg>
+      <p id="digital"></p>
+      <p id="date"></p>
+    </section>
+    <section id="world" class="tab">
+      <select id="citySelect" aria-label="Choose a city"></select>
+      <button id="addCity">Add city</button>
+      <ul id="cityList"></ul>
+      <h2>Meeting planner (next 24 hours)</h2>
+      <div class="scroll"><table id="strip"></table></div>
+    </section>
+    <section id="alarm" class="tab">
+      <form id="alarmForm">
+        <label>Time <input type="time" id="alarmTime" required></label>
+        <label>Label <input type="text" id="alarmLabel" maxlength="30" placeholder="Wake up"></label>
+        <label>Sound <select id="alarmSound"><option value="beep">Beep</option><option value="bell">Bell</option><option value="buzz">Buzz</option></select></label>
+        <fieldset id="days"><legend>Repeat on (leave empty to ring once)</legend></fieldset>
+        <button type="submit" id="saveAlarm">Save alarm</button>
+      </form>
+      <ul id="alarmList"></ul>
+    </section>
+  </main>
+  <div id="overlay" hidden role="alertdialog" aria-labelledby="ringText">
+    <h2 id="ringText"></h2>
+    <button id="snooze5">Snooze 5 min</button>
+    <button id="snooze10">Snooze 10 min</button>
+    <button id="dismiss">Dismiss</button>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
